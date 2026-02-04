@@ -53,6 +53,7 @@ db.init_db()
 db.init_db_users()
 db.create_admin_if_not_exists()  # Створює admin/123, якщо його немає
 db.init_db_add_helpplace()
+#db.delete_volunteer("Ванеса Петренко")
 
 # Сесійний стан
 if 'authenticated' not in st.session_state:

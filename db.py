@@ -60,12 +60,28 @@ def add_volunteer(name, hours, category=None, description=None, photo=None):
     conn.commit()
     conn.close()
 
-def get_volunteers():
+# def delete_volunteer(volunteer_name):
+#     """Видаляє запис про волонтерство за ім'ям"""
+#     conn = sqlite3.connect(DB_FILE)
+#     c = conn.cursor()
+#     c.execute("""
+#         DELETE FROM volunteer
+#         WHERE name = ?
+#     """, (volunteer_name,))
+#     conn.commit()
+#     conn.close()
+
+
+
+def get_volunteers(category=None):
     """Повертає всі записи з бази"""
     conn = sqlite3.connect(DB_FILE)
     c = conn.cursor()
     # Додаємо колонку category у SELECT
-    c.execute("SELECT id, name, hours, category, description, photo FROM volunteer")
+    if category and category != "Усі категорії":
+        c.execute("SELECT id, name, hours, category, description, photo FROM volunteer WHERE category=?", (category,))
+    else:
+        c.execute("SELECT id, name, hours, category, description, photo FROM volunteer")
     rows = c.fetchall()
     conn.close()
     return rows
